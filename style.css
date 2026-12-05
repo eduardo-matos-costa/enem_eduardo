@@ -34,10 +34,13 @@ button,select,input{font:inherit;color:inherit}
 .danger-zone .btn.danger{border-color:rgba(239,68,68,.5)}
 
 .tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:18px;position:sticky;top:8px;z-index:10;box-shadow:0 8px 30px rgba(0,0,0,.35)}
-.tabs button{flex:1;background:none;border:0;border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--muted);font-weight:600;transition:.15s}
+.tabs button{flex:1;background:none;border:0;border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--muted);font-weight:600;transition:.15s;display:flex;align-items:center;justify-content:center;gap:7px;position:relative}
+.tabs button i{font-style:normal;font-size:16px;line-height:1}
+.tabs button b{font-weight:600}
 .tabs button:hover{color:var(--ink);background:var(--bg2)}
 .tabs button.on{background:var(--blue);color:#fff}
-.tabs span{font-family:var(--mono);font-size:11px;opacity:.85}
+.tabs span{font-family:var(--mono);font-size:11px;font-weight:700;background:rgba(239,68,68,.9);color:#fff;border-radius:999px;padding:1px 6px;line-height:1.4}
+.tabs span:empty{display:none}
 .tab{display:none}.tab.on{display:block;animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
@@ -310,6 +313,166 @@ button.tag{cursor:pointer}
   .tabs button{padding:8px 6px;font-size:13px}
 }
 @media (max-width:520px){.areas,.howto{grid-template-columns:1fr}}
+
+/* ===== ajustes gerais (todas as telas) ===== */
+html,body{overflow-x:hidden;max-width:100%}
+img,canvas,table{max-width:100%}
+.ttl,.nx span,.mt b,.tops label span,.exam .nm,.area b,.resumo li{overflow-wrap:anywhere}
+.mods{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.exams{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr))}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.btn,.chip,.tabs button,.seg button,.tqa button,.anki,.alts button,.confs button{-webkit-tap-highlight-color:transparent}
+
+/* ===== notebook / telas médias ===== */
+@media (min-width:901px){
+  body{font-size:15px}
+  .item{padding:14px 16px 14px 0}
+  .tabs button{padding:11px 12px}
+}
+
+/* ===== celular ===== */
+@media (max-width:760px){
+  body{font-size:16px;line-height:1.5}
+  .wrap{padding:calc(10px + env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom))}
+
+  /* topo compacto */
+  .top{flex-wrap:nowrap;margin-bottom:12px;gap:10px}
+  .brand{min-width:0}
+  .brand b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .brand small{display:none}
+  .logo{width:36px;height:36px;flex:none}
+  .actions{flex-wrap:nowrap;gap:6px;flex:none}
+  .syncst{display:none}
+  #goCfg{font-size:0;width:44px;height:44px;padding:0;display:grid;place-items:center}
+  #goCfg::before{content:"⚙";font-size:20px}
+
+  /* navegação fixa embaixo, estilo app */
+  .tabs{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;border-radius:18px 18px 0 0;border-width:1px 0 0;
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:0;overflow:visible;z-index:50;
+    background:rgba(15,22,38,.96);backdrop-filter:blur(14px);box-shadow:0 -8px 30px rgba(0,0,0,.45)}
+  .tabs button{flex-direction:column;gap:3px;padding:6px 0 4px;min-height:56px;border-radius:12px;font-size:11px;color:var(--muted)}
+  .tabs button i{font-size:22px;transition:transform .15s}
+  .tabs button b{font-size:11px;letter-spacing:.01em}
+  .tabs button.on{background:none;color:#fff}
+  .tabs button.on i{transform:translateY(-1px) scale(1.08)}
+  .tabs button.on::before{content:"";position:absolute;top:2px;width:28px;height:3px;border-radius:3px;background:var(--blue)}
+  .tabs span{position:absolute;top:2px;left:calc(50% + 6px);font-size:10px;padding:0 5px}
+
+  /* blocos e textos maiores */
+  .panel{padding:16px;border-radius:16px}
+  .ph h3{font-size:17px}
+  .ph span{font-size:13px}
+  .howto{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -14px 14px;padding:0 14px 4px;scrollbar-width:none}
+  .howto::-webkit-scrollbar{display:none}
+  .step{flex:0 0 78%;scroll-snap-align:start;font-size:14px;padding:12px 14px}
+  .step b{font-size:15px}
+  .stats,.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .stat{padding:14px;border-radius:14px}
+  .stat .n{font-size:28px}
+  .stat .l{font-size:11px}
+  .stat .s{font-size:12.5px}
+  .stat .ic{width:28px;height:28px;right:10px;top:10px}
+  .streak{flex-direction:column;align-items:flex-start}
+  .days{gap:0;justify-content:space-between;width:100%}
+  .day{font-size:12px}
+  .day i{width:36px;height:36px}
+  .two{gap:12px}
+  .nx{flex-wrap:wrap;padding:12px;gap:6px 10px;min-height:52px}
+  .nx span{white-space:normal;flex:1 1 60%;font-size:14.5px}
+  .nx small{margin-left:0;width:100%;padding-left:46px;font-size:12.5px}
+  .area{padding:12px;min-height:60px}
+  .area b{font-size:15px}
+  .area small{font-size:13px}
+  .exam{padding:12px}
+  .exam .nm{font-size:14.5px}
+  .rc{padding:8px 12px;font-size:14px}
+
+  /* revisão: filtros */
+  .filters{top:0;margin:0 -14px 12px;padding:10px 14px;border-radius:0}
+  .frow{gap:8px}
+  .search{flex:1 1 100%}
+  .search input{padding:12px 12px 12px 38px;font-size:16px;border-radius:12px}
+  .search::before{top:9px}
+  .frow>select,.more select{flex:1 1 calc(50% - 4px);min-width:0;font-size:15px;padding:11px 10px;border-radius:11px}
+  .frow2{gap:8px}
+  .chip{padding:9px 14px;font-size:14px;min-height:40px}
+  .count{width:100%;margin-left:0;font-size:13px}
+
+  /* revisão: cartões */
+  .item{grid-template-columns:4px 30px minmax(0,1fr);gap:0 12px;padding:14px 14px 14px 0;border-radius:16px}
+  .ck{width:28px;height:28px}
+  .ttl{font-size:16px;line-height:1.35}
+  .ttl .q{font-size:13.5px}
+  .tag{font-size:12.5px;padding:3px 9px}
+  .cog{font-size:12.5px}
+  .book{font-size:13.5px}
+  .ctrl{grid-column:2/4;align-items:stretch;margin-top:12px;gap:10px;width:100%}
+  .r2{justify-content:flex-start;gap:8px}
+  .seg{flex:1 1 auto}
+  .seg button{flex:1;padding:10px 8px;font-size:14px;min-height:42px}
+  .r2 select{flex:1 1 140px;font-size:15px;padding:10px;min-height:42px}
+  .tqa{gap:8px}
+  .tqa button{width:42px;height:42px;font-size:14px}
+  .anki{height:42px;padding:0 14px;font-size:14px}
+  .tolv{font-size:13.5px;padding:6px 0 6px 6px}
+
+  /* simulados / análise */
+  .metas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metas input,.simform input,.simform select{font-size:16px;padding:11px 10px}
+  .simform{grid-template-columns:1fr 1fr}
+  .simform .wide{grid-column:1/-1}
+  .simform .btn{grid-column:1/-1;min-height:46px}
+  .chartbox{height:230px}
+  .tbl{font-size:14px}
+  .bar{grid-template-columns:96px minmax(0,1fr) 36px;font-size:13px}
+  .calib{font-size:13px}
+
+  /* livros */
+  .mod{padding:14px}
+  .mt b{font-size:15.5px}
+  .tops label{font-size:15px;padding:9px 6px}
+  .tops input{width:20px;height:20px}
+  .add input{font-size:16px;padding:9px 11px}
+  .add button{padding:8px 14px;font-size:14px}
+  .errlink{font-size:13.5px;padding:10px 12px}
+
+  /* questões */
+  .qbtop{flex-direction:column;align-items:stretch}
+  .qbimp{gap:8px}
+  .qbimp .btn{flex:1 1 calc(50% - 4px);text-align:center;min-height:44px}
+  .qbsel select{font-size:16px;padding:11px}
+  .qgrid{grid-template-columns:repeat(6,1fr);gap:6px}
+  .qgrid button{font-size:13.5px;border-radius:10px}
+  .qbhead{flex-wrap:wrap}
+  .qbans{padding:12px;gap:12px}
+  .alts{width:100%;justify-content:space-between}
+  .alts button{flex:1;height:50px;font-size:17px;border-radius:12px}
+  .confs{width:100%}
+  .confs button{flex:1;padding:10px 8px;font-size:14px}
+  .qbimg{border-radius:12px;margin:0 -6px}
+
+  /* configurações */
+  .cfgrow{grid-template-columns:1fr}
+  .cfgitem .btn,.cfgitem label.btn{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .cfgitem small{font-size:13px}
+
+  /* janelas viram "folha" de baixo */
+  .mwrap{place-items:end center;padding:0}
+  .mbox{width:100%;max-height:88vh;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));animation:sheet .22s ease}
+  .mact .btn{flex:1 1 auto;min-height:46px;font-size:15px}
+  .minp,.mbox select,.mbox input{font-size:16px}
+  .btn{min-height:42px}
+  .viewbar{font-size:14px;padding:10px 12px}
+  .note,.hint{font-size:13.5px}
+}
+@keyframes sheet{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:380px){
+  .wrap{padding-left:10px;padding-right:10px}
+  .filters,.howto{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px}
+  .tabs button b{font-size:10px}
+  .stat .n{font-size:24px}
+  .alts button{height:46px}
+}
 @media print{
   .tabs,.filters,.actions,.ctrl,.howto,.simform{display:none}
   .tab{display:block!important;break-before:page}

@@ -153,7 +153,7 @@ function sorter(a,b){
 function renderList(){
   const its=ITEMS.filter(pass).sort(sorter);
   $("count").textContent=`${its.length} de ${ITEMS.length} itens`;
-  $("tabCount").textContent=`· ${ITEMS.filter(i=>!st(i.id).ok).length}`;
+  $("tabCount").textContent=ITEMS.filter(i=>!st(i.id).ok).length||"";
   if(!its.length){$("list").innerHTML=`<div class="empty">Nenhum item com esses filtros.</div>`;return}
   const m=$("sort").value,keys={pri:i=>i.pri,prova:i=>i.prova,dif:i=>i.dif,disc:i=>i.disc,rec:i=>i.tema};
   if($("group").checked&&keys[m]){
@@ -236,7 +236,7 @@ function renderAll(){
   if(TAB==="analise"&&window.renderAnalise)window.renderAnalise();
   if(TAB==="livros"&&window.renderLivros)window.renderLivros();
   if(TAB==="qb"&&window.renderQB)window.renderQB();
-  $("tabCount").textContent=`· ${ITEMS.filter(i=>!st(i.id).ok).length}`;
+  $("tabCount").textContent=ITEMS.filter(i=>!st(i.id).ok).length||"";
 }
 syncSel();
 // várias abas abertas: quando outra aba salva, esta recarrega o estado em vez de sobrescrever

@@ -2,7 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ENEM Eduardo">
 <title>Meu Ataque aos Erros · Plataforma de Revisão ENEM</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -16,13 +21,13 @@
     </div>
   </div>
 
-  <nav class="tabs" id="tabs">
-    <button data-t="painel" class="on">📊 Painel</button>
-    <button data-t="revisao">✅ Revisão <span id="tabCount"></span></button>
-    <button data-t="sim">📈 Simulados</button>
-    <button data-t="analise">🧠 Análise</button>
-    <button data-t="livros">📚 Livros FB</button>
-    <button data-t="qb">📝 Questões</button>
+  <nav class="tabs" id="tabs" aria-label="Seções">
+    <button data-t="painel" class="on"><i>📊</i><b>Painel</b></button>
+    <button data-t="revisao"><i>✅</i><b>Revisão</b><span id="tabCount"></span></button>
+    <button data-t="sim"><i>📈</i><b>Simulados</b></button>
+    <button data-t="analise"><i>🧠</i><b>Análise</b></button>
+    <button data-t="livros"><i>📚</i><b>Livros</b></button>
+    <button data-t="qb"><i>📝</i><b>Questões</b></button>
   </nav>
 
   <!-- ================= QUESTÕES ================= -->
