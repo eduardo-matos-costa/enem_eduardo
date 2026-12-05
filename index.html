@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu Ataque aos Erros · Plataforma de Revisão ENEM</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="logo">🎓</div><div><b>Meu Ataque aos Erros</b><small>Medicina UFC · Fase 3 · 13 simulados · 211 itens de revisão</small></div></div>
+    <div class="actions">
+      <button class="btn" id="sync">☁ Sincronizar</button>
+      <button class="btn" id="csv">⬇ CSV da revisão</button>
+      <button class="btn" id="bkp">Backup</button>
+      <label class="btn" style="margin:0">Restaurar<input type="file" id="rst" accept=".json" hidden></label>
+      <button class="btn danger" id="reset">Zerar</button>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button data-t="painel" class="on">📊 Painel</button>
+    <button data-t="revisao">✅ Revisão <span id="tabCount"></span></button>
+    <button data-t="sim">📈 Simulados</button>
+    <button data-t="analise">🧠 Análise</button>
+    <button data-t="livros">📚 Livros FB</button>
+    <button data-t="qb">📝 Questões</button>
+  </nav>
+
+  <!-- ================= QUESTÕES ================= -->
+  <section id="tab-qb" class="tab"></section>
+
+  <!-- ================= LIVROS FB ================= -->
+  <section id="tab-livros" class="tab"></section>
+
+  <!-- ================= PAINEL ================= -->
+  <section id="tab-painel" class="tab on">
+    <div class="howto">
+      <div class="step"><b><i>1</i>Escolha</b>Use "Comece por aqui" ou o plano da aba Análise.</div>
+      <div class="step"><b><i>2</i>Estude</b>Leia a teoria no livro indicado (📘) e marque <b>T</b>.</div>
+      <div class="step"><b><i>3</i>Pratique</b>Faça 15 questões no ENEM Wiki e marque <b>Q</b>. Anote o tipo de falha.</div>
+      <div class="step"><b><i>4</i>Fixe</b>Crie o card no Anki e marque <b>A</b>. Com T, Q e A, o item é concluído.</div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="panel streak" id="streak"></div>
+    <div class="two">
+      <div class="panel"><div class="ph"><h3>Comece por aqui</h3><span>próximos pelo plano de ataque</span></div><div class="next" id="next"></div></div>
+      <div class="panel"><div class="ph"><h3>Revisar por área</h3><span id="areaTotal"></span></div><div class="areas" id="areas"></div></div>
+    </div>
+    <div class="panel mb" id="lvPainel"></div>
+    <div class="panel mb"><div class="ph"><h3>Progresso por prova</h3><span>clique para abrir na Revisão</span></div><div class="exams" id="exams"></div></div>
+    <div class="panel"><div class="ph"><h3>Assuntos recorrentes</h3><span>caíram 2+ vezes nos seus erros e chutes · clique para ver</span></div><div class="recs" id="recs"></div></div>
+  </section>
+
+  <!-- ================= REVISÃO ================= -->
+  <section id="tab-revisao" class="tab">
+    <div class="filters">
+      <div class="frow">
+        <div class="search"><input id="q" type="search" placeholder="Buscar assunto, nº da questão ou livro (ex.: 132, Stevin, Vol 4)"></div>
+        <select id="fProva"></select><select id="fArea"></select><select id="fDisc"></select><select id="fPri"></select>
+        <select id="sort">
+          <option value="plano">Ordenar: plano de ataque</option>
+          <option value="pri">Ordenar: prioridade</option>
+          <option value="prova">Ordenar: prova</option>
+          <option value="disc">Ordenar: disciplina</option>
+          <option value="rec">Ordenar: mais recorrentes</option>
+          <option value="dif">Ordenar: dificuldade</option>
+          <option value="az">Ordenar: A–Z</option>
+        </select>
+      </div>
+      <div class="frow frow2">
+        <div class="chips" id="stChips">
+          <button class="chip on" data-v="">Todos</button><button class="chip" data-v="todo">Pendentes</button><button class="chip" data-v="done">Concluídos</button>
+        </div>
+        <button class="chip" id="moreBtn">+ Mais filtros</button>
+        <label class="chip" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="group" checked style="accent-color:var(--blue)"> Agrupar</label>
+        <span class="activeTema" id="activeTema"></span>
+        <button class="chip" id="clear">Limpar filtros</button>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="frow frow2 more" id="more">
+        <select id="fDif"></select><select id="fVol"></select><select id="fRec"></select><select id="fGab"></select>
+        <select id="fConf"></select><select id="fCog"></select><select id="fFalha"></select><select id="fAnki"></select>
+      </div>
+    </div>
+    <div id="list"></div>
+    <div class="note">
+      <b>De onde vêm os dados:</b> itens, prioridades e dificuldades seguem a Base Unificada de 05/12/2026. Gabarito e confiança vêm dos relatórios de cada prova (rosto verde = Certeza, azul = Incerteza, vermelho = Chute). Onde o relatório não deixava claro, o campo ficou em branco.
+    </div>
+  </section>
+
+  <!-- ================= SIMULADOS ================= -->
+  <section id="tab-sim" class="tab">
+    <div class="kpis" id="simKpis"></div>
+    <div class="panel mb">
+      <div class="ph"><h3>Metas de TRI por área</h3><span>usadas nos gráficos e na análise</span></div>
+      <div class="metas" id="metas"></div>
+    </div>
+    <div class="ph"><h3>Evolução da nota TRI por área</h3><span>linha tracejada = sua meta · passe o mouse nos pontos</span></div>
+    <div class="charts" id="charts"></div>
+    <div class="panel mb">
+      <div class="ph"><h3>Registrar novo simulado</h3><span>entra no histórico e nos gráficos</span></div>
+      <form class="simform" id="simForm">
+        <label>Data<input type="date" id="sData" required></label>
+        <label>Edição<input type="number" id="sAno" min="2009" max="2030" placeholder="2023" required></label>
+        <label>Área<select id="sArea" required></select></label>
+        <label>Acertos (de 45)<input type="number" id="sAc" min="0" max="45" placeholder="32"></label>
+        <label>Nota TRI<input type="number" id="sTri" step="0.1" min="0" max="1000" placeholder="720,5" required></label>
+        <label class="wide">Observação<input id="sObs" placeholder="Ex.: cansado no fim, chutei 6"></label>
+        <button class="btn primary">+ Adicionar</button>
+      </form>
+    </div>
+    <div class="panel">
+      <div class="ph"><h3>Histórico de simulados</h3><span id="simCount"></span></div>
+      <div class="tablewrap"><table class="tbl" id="simTable"></table></div>
+      <p class="hint">Os 13 simulados dos relatórios já estão aqui. Onde a data de realização não estava no relatório, preencha você mesmo na tabela. Natureza 2025 tem extrato parcial (23 dos 45 itens), por isso os acertos aparecem com *.</p>
+    </div>
+  </section>
+
+  <!-- ================= ANÁLISE ================= -->
+  <section id="tab-analise" class="tab">
+    <div class="panel mb resumo" id="resumo"></div>
+    <div class="two">
+      <div class="panel"><div class="ph"><h3>Calibração da confiança</h3><span>gabarito × como você se sentiu</span></div><div id="calib"></div></div>
+      <div class="panel"><div class="ph"><h3>Itens de revisão por disciplina</h3><span>concluídos e pendentes</span></div><div class="chartbox tall"><canvas id="discChart"></canvas></div></div>
+    </div>
+    <div class="panel mb"><div class="ph"><h3>Raio-X por área</h3><span>TRI, metas e tipo de lacuna</span></div><div class="tablewrap"><table class="tbl" id="areaTable"></table></div></div>
+    <div class="two">
+      <div class="panel"><div class="ph"><h3>Plano de ataque: próximos 10</h3><span>pontuação explicada abaixo</span></div><div id="plano"></div></div>
+      <div class="panel"><div class="ph"><h3>Falhas por tipo</h3><span>preenchidas por você na Revisão</span></div><div id="falhas"></div></div>
+    </div>
+    <div class="note">
+      <b>Como o plano de ataque é calculado:</b> cada item pendente recebe pontos. Prioridade Máxima vale 3, Alta 2 e Média 1. Questão fácil soma +1, porque errar fácil derruba a TRI. Erro com certeza (ilusão de competência) soma +1,5. Chute soma +0,5. Cada vez extra que o assunto caiu soma +0,5. A lista mostra os 10 itens com mais pontos.
+    </div>
+  </section>
+</div>
+<script src="https://artifactcdn.diabrowser.engineering/ajax/libs/Chart.js/chart.umd.js"></script>
+<script>if(!window.Chart)document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.min.js"><\/script>')</script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="sim.js"></script>
+<script src="livros.js"></script>
+<script src="qbank.js"></script>
+<script src="sync.js"></script>
+</body>
+</html>
