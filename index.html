@@ -11,11 +11,8 @@
   <div class="top">
     <div class="brand"><div class="logo">🎓</div><div><b>Meu Ataque aos Erros</b><small>Medicina UFC · Fase 3 · 13 simulados · 211 itens de revisão</small></div></div>
     <div class="actions">
-      <button class="btn" id="sync">☁ Sincronizar</button>
-      <button class="btn" id="csv">⬇ CSV da revisão</button>
-      <button class="btn" id="bkp">Backup</button>
-      <label class="btn" style="margin:0">Restaurar<input type="file" id="rst" accept=".json" hidden></label>
-      <button class="btn danger" id="reset">Zerar</button>
+      <span class="syncst" id="syncSt"></span>
+      <button class="btn" id="goCfg" title="Configurações e dados">⚙ Configurações</button>
     </div>
   </div>
 
@@ -134,6 +131,21 @@
       <b>Como o plano de ataque é calculado:</b> cada item pendente recebe pontos. Prioridade Máxima vale 3, Alta 2 e Média 1. Questão fácil soma +1, porque errar fácil derruba a TRI. Erro com certeza (ilusão de competência) soma +1,5. Chute soma +0,5. Cada vez extra que o assunto caiu soma +0,5. A lista mostra os 10 itens com mais pontos.
     </div>
   </section>
+
+  <!-- ================= CONFIGURAÇÕES ================= -->
+  <footer class="panel settings" id="cfg">
+    <div class="ph"><h3>⚙ Configurações e dados</h3><span>valem para todas as abas</span></div>
+    <div class="cfgrow">
+      <div class="cfgitem"><button class="btn" id="sync">☁ Sincronizar</button><small>Liga o notebook ao celular pelo GitHub e publica seu progresso.</small></div>
+      <div class="cfgitem"><button class="btn" id="csv">⬇ CSV da revisão</button><small>Planilha com os itens e o que você já marcou.</small></div>
+      <div class="cfgitem"><button class="btn" id="bkp">💾 Backup</button><small>Baixa uma cópia de todo o progresso (.json).</small></div>
+      <div class="cfgitem"><label class="btn" style="margin:0">📂 Restaurar<input type="file" id="rst" accept=".json" hidden></label><small>Carrega um arquivo de backup salvo antes.</small></div>
+    </div>
+    <details class="danger-zone">
+      <summary>Zona de perigo</summary>
+      <div class="cfgitem"><button class="btn danger" id="reset">Zerar todo o progresso</button><small>Apaga tudo. Pede para digitar ZERAR e permite desfazer logo depois.</small></div>
+    </details>
+  </footer>
 </div>
 <script src="https://artifactcdn.diabrowser.engineering/ajax/libs/Chart.js/chart.umd.js"></script>
 <script>if(!window.Chart)document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.min.js"><\/script>')</script>

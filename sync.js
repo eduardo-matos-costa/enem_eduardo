@@ -21,7 +21,7 @@ async function ghPut(c,path,content64,msg){
 
 // ---------- status no botão ----------
 let pubTimer=null,applyingRemote=false;
-function setSyncLabel(t){const b=$("sync");if(b)b.textContent=t}
+function setSyncLabel(t){const b=$("sync");if(b)b.textContent=t;const s=$("syncSt");if(s)s.textContent=t==="☁ Sincronizar"?"":t}
 async function publish(manual){
   const c=syncCfg();if(c.mode!=="edit"||!c.token||!c.owner||!c.repo){if(manual)openSync();return}
   setSyncLabel("☁ Publicando…");
@@ -85,6 +85,7 @@ window.uploadPhotos=async()=>{
 
 window.addEventListener("load",()=>{
   const b=$("sync");if(b)b.onclick=()=>openSync();
+  const g=$("goCfg");if(g)g.onclick=()=>{const f=$("cfg");f.scrollIntoView({behavior:"smooth",block:"center"});f.classList.add("flash");setTimeout(()=>f.classList.remove("flash"),1200)};
   const c=syncCfg();setSyncLabel(c.mode==="edit"&&c.token?(c.last?"☁ Publicado "+new Date(c.last).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"☁ Sincronizar"):"☁ Sincronizar");
   loadRemote();
 });
