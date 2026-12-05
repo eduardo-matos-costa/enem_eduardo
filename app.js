@@ -18,8 +18,8 @@ ITEMS.forEach(i=>st(i.id));
 const save=()=>{S.savedAt=Date.now();localStorage.setItem(KEY,JSON.stringify(S));if(window.onSaved)window.onSaved()};localStorage.setItem(KEY,JSON.stringify(S));
 const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const fmt=n=>n==null||n===""||isNaN(n)?"—":Number(n).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1});
-const COG={"Acerto|Certeza":["Acerto com certeza","#22c55e"],"Acerto|Incerteza":["Acerto com incerteza","#eab308"],"Acerto|Chute":["Acerto no chute (sorte)","#f97316"],
-  "Erro|Certeza":["Erro com certeza (ilusão)","#a78bfa"],"Erro|Incerteza":["Erro com incerteza","#ef4444"],"Erro|Chute":["Erro no chute","#ef4444"]};
+const COG={"Acerto|Certeza":["Acerto com certeza","#5fae5a"],"Acerto|Incerteza":["Acerto com incerteza","#d4a23a"],"Acerto|Chute":["Acerto no chute (sorte)","#e0954a"],
+  "Erro|Certeza":["Erro com certeza (ilusão)","#9d7be0"],"Erro|Incerteza":["Erro com incerteza","#e5604b"],"Erro|Chute":["Erro no chute","#e5604b"]};
 const cog=s=>s.gab&&s.conf?COG[s.gab+"|"+s.conf]:null;
 function score(it){const s=st(it.id),c=cog(s);return PRI[it.pri].w+(it.dif==="Fácil"?1:0)+(c&&c[0].startsWith("Erro com certeza")?1.5:0)+(s.conf==="Chute"?.5:0)+(it.rec-1)*.5}
 const exOrder=Object.keys(EXAMS);
@@ -244,7 +244,7 @@ const TEMA_KEY="tema_v1",mqLight=matchMedia("(prefers-color-scheme: light)");
 const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 window.cv=cv;
 function applyTheme(){const t=localStorage.getItem(TEMA_KEY)||"auto",d=t==="auto"?(mqLight.matches?"light":"dark"):t;
-  document.documentElement.dataset.theme=d;const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d==="light"?"#f3f5f9":"#0a0f1c";
+  document.documentElement.dataset.theme=d;const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d==="light"?"#f5f0e6":"#111214";
   document.querySelectorAll("#themeSel button").forEach(b=>b.classList.toggle("on",b.dataset.v===t));renderAll()}
 document.querySelectorAll("#themeSel button").forEach(b=>b.onclick=()=>{localStorage.setItem(TEMA_KEY,b.dataset.v);applyTheme()});
 (mqLight.addEventListener?mqLight.addEventListener("change",applyTheme):mqLight.addListener(applyTheme));

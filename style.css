@@ -507,6 +507,133 @@ img,canvas,table{max-width:100%}
 .themebtn button:last-child{border-right:0}
 .themebtn button.on{background:var(--blue);color:#fff}
 @media (max-width:760px){.themebtn{width:100%}.themebtn button{flex:1;min-height:48px;font-size:15px}}
+
+/* =====================================================================
+   IDENTIDADE VISUAL v3 · "Caderno de plantão"
+   Papel e tinta + verde-jaleco como única cor de destaque.
+   Cores fortes só onde há significado (acerto, erro, incerteza, chute).
+   ===================================================================== */
+:root{
+  --serif:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Manrope","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono","Cascadia Code",Consolas,monospace;
+  /* noite de estudo: tinta quente, não azul */
+  --bg:#111214; --bg2:#16181b; --card:#1a1c20; --card2:#202328; --line:#2a2d33; --line2:#3a3e46;
+  --ink:#efe9de; --soft:#d2cbbf; --muted:#a39d92; --dim:#6f6a62;
+  --blue:#43b3a5;   /* verde-jaleco (destaque) */
+  --cyan:#6cc9bd;
+  --green:#86c46f; --red:#ef6f5b; --orange:#f0a04b; --yellow:#e6c35c; --purple:#b892f0;
+  --hl:#f2c94c;     /* marca-texto */
+  --grid:rgba(239,233,222,.07); --glass:rgba(17,18,20,.92); --nav:rgba(22,24,27,.97);
+  --r:14px;
+}
+:root[data-theme=light]{
+  /* papel */
+  --bg:#f5f0e6; --bg2:#eee7d9; --card:#fffcf6; --card2:#f9f4ea; --line:#e3d9c8; --line2:#d0c3ad;
+  --ink:#1f1b16; --soft:#3e372e; --muted:#6c6357; --dim:#9b8f7f;
+  --blue:#0f766e; --cyan:#0f766e;
+  --green:#3d8b37; --red:#c0402c; --orange:#c4670f; --yellow:#9c7300; --purple:#7a4fb5;
+  --hl:#f7d75c;
+  --grid:rgba(31,27,22,.07); --glass:rgba(245,240,230,.93); --nav:rgba(255,252,246,.97);
+}
+
+/* base */
+html,body{font-family:var(--sans)}
+body{background-color:var(--bg)!important;
+  background-image:radial-gradient(var(--grid) 1px,transparent 1.2px)!important;background-size:22px 22px!important;
+  color:var(--ink);letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+body::before,body::after{display:none!important}
+::selection{background:var(--hl);color:#1f1b16}
+input,select,textarea,button{font-family:var(--sans)}
+
+/* títulos com serifa */
+h1,h2,h3,.ph h3,.brand b,.mbox h3,.resumo h3,.mt b{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
+.ph h3{font-size:19px}
+.brand b{font-size:21px;font-weight:650}
+.brand small{font-family:var(--sans);color:var(--muted);letter-spacing:.02em}
+.logo{background:var(--ink)!important;color:var(--bg)!important;border:0!important;border-radius:12px!important;
+  font-family:var(--serif);font-weight:700;font-size:22px!important;box-shadow:none!important}
+
+/* números grandes em serifa (estilo revista) */
+.stat .n,.kpi .n,.kpi b,.big,.score b{font-family:var(--serif)!important;font-weight:600;letter-spacing:-.02em}
+.stat .l,.kpi .l{letter-spacing:.08em;font-weight:700}
+
+/* cartões: papel, sem brilho */
+.panel,.item,.kpi,.stat,.step,.mod,.chartcard,.exam,.area,.nx,.mbox,.filters{border-radius:var(--r)}
+.panel,.kpi,.stat,.step,.mod,.chartcard,.item{background:var(--card);border:1px solid var(--line);box-shadow:none}
+.panel:hover,.item:hover{border-color:var(--line2)}
+.stat{background:var(--card)!important}
+.stat .ic{opacity:.9}
+
+/* passos 1-4: numeração em círculo de tinta */
+.step i{background:var(--ink)!important;color:var(--bg)!important;font-family:var(--serif);font-style:normal;font-weight:700}
+
+/* navegação: pílula de tinta (sem azul genérico) */
+.tabs{background:var(--card);border:1px solid var(--line)}
+.tabs button{color:var(--muted)}
+.tabs button:hover{background:var(--bg2);color:var(--ink)}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+.tabs span{background:var(--red)}
+
+/* botões */
+.btn{background:var(--card);border:1px solid var(--line2);color:var(--ink);border-radius:11px;font-weight:600}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,transparent)}
+.chip{border-radius:999px;border:1px solid var(--line2);background:var(--card)}
+.chip.on{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+.themebtn button.on{background:var(--ink);color:var(--bg)}
+
+/* destaques: verde-jaleco e marca-texto */
+a{color:var(--blue)}
+.pbar{background:var(--bg2)!important}
+.pbar i{background:var(--c,var(--blue))!important}
+.tolv{color:var(--blue)}
+.activeTema{color:var(--ink)!important;background:color-mix(in srgb,var(--hl) 35%,transparent)!important;border-color:color-mix(in srgb,var(--hl) 70%,transparent)!important}
+.day.on i{background:var(--hl)!important;color:#1f1b16!important;border-color:var(--hl)!important}
+.streak b{font-family:var(--serif)}
+mark,.hl{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--hl) 70%,transparent) 55%);color:inherit;padding:0 2px}
+
+/* campos */
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:var(--card2);border:1px solid var(--line);color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)!important;outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent)}
+.filters{background:var(--glass);border:1px solid var(--line)}
+
+/* revisão: faixa lateral mais fina e elegante */
+.item .ttl{font-weight:650}
+.ck{border-radius:8px}
+.tqa button.on,.anki.on{background:var(--blue)!important;border-color:var(--blue)!important;color:#fff!important}
+[data-theme=light] .tqa button.on,[data-theme=light] .anki.on{color:#fff!important}
+
+/* questões: alternativa marcada em tinta */
+.alts button.on,.qgrid button.cur{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+.qbimg{background:#fff;border:1px solid var(--line)}
+
+/* janelas */
+.mwrap{background:rgba(10,10,12,.55)!important;backdrop-filter:blur(4px)}
+.mbox{background:var(--card)!important;border:1px solid var(--line2)!important}
+
+/* rodapé de configurações */
+.settings{background:var(--card2)!important}
+
+/* tema claro: recoloca os KPIs com as cores de significado do tema */
+[data-theme=light] .st-g .l,[data-theme=light] .st-g .n,[data-theme=light] .st-g .ic{color:var(--green)}
+[data-theme=light] .st-r .l,[data-theme=light] .st-r .n,[data-theme=light] .st-r .ic{color:var(--red)}
+[data-theme=light] .st-b .l,[data-theme=light] .st-b .n,[data-theme=light] .st-b .ic{color:var(--blue)}
+[data-theme=light] .st-p .l,[data-theme=light] .st-p .n,[data-theme=light] .st-p .ic{color:var(--purple)}
+[data-theme=light] .viewbar{color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,transparent);border-color:color-mix(in srgb,var(--blue) 35%,transparent)}
+
+/* celular: barra de baixo com a pílula de tinta */
+@media (max-width:760px){
+  .tabs{background:var(--nav);border-top:1px solid var(--line)}
+  .tabs button.on{background:none!important;color:var(--ink)!important}
+  .tabs button.on::before{background:var(--blue);width:32px}
+  .tabs button.on i{filter:none}
+  .tabs button:not(.on) i{filter:grayscale(.6);opacity:.75}
+  .brand b{font-size:19px}
+  .ph h3{font-size:18px}
+}
 @media (max-width:380px){
   .wrap{padding-left:10px;padding-right:10px}
   .filters,.howto{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px}

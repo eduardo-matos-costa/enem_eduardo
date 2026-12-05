@@ -14,8 +14,8 @@ const EXAMS={
  CN16:{nm:"Natureza 2016",area:"CN",ano:2016,tri:668.6,dom:20,data:""},
  MAT16:{nm:"Matemática 2016",area:"MT",ano:2016,tri:827.5,dom:29,data:""}
 };
-const AREAS={MT:{nm:"Matemática",c:"#3b82f6",i:"π"},CN:{nm:"Ciências da Natureza",c:"#22c55e",i:"⚗"},LC:{nm:"Linguagens",c:"#eab308",i:"✎"},CH:{nm:"Ciências Humanas",c:"#f97316",i:"◍"}};
-const PRI={"Máxima":{c:"#ef4444",o:0,w:3},"Alta":{c:"#f97316",o:1,w:2},"Média":{c:"#3b82f6",o:2,w:1}};
+const AREAS={MT:{nm:"Matemática",c:"#5b8def",i:"π"},CN:{nm:"Ciências da Natureza",c:"#3fae8f",i:"⚗"},LC:{nm:"Linguagens",c:"#d4a23a",i:"✎"},CH:{nm:"Ciências Humanas",c:"#d9734e",i:"◍"}};
+const PRI={"Máxima":{c:"#e5604b",o:0,w:3},"Alta":{c:"#e0954a",o:1,w:2},"Média":{c:"#8a9bb0",o:2,w:1}};
 const DIFO={"Fácil":0,"Média":1,"Difícil":2,"—":3};
 const NM="(não consta no seu mapa de livros)";
 const B={
