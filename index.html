@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="ENEM Eduardo">
 <title>Meu Ataque aos Erros · Plataforma de Revisão ENEM</title>
 <link rel="stylesheet" href="style.css">
+<script>(function(){try{var t=localStorage.getItem("tema_v1")||"auto";var d=t==="auto"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):t;document.documentElement.dataset.theme=d}catch(e){}})()</script>
 </head>
 <body>
 <div class="wrap">
@@ -141,6 +142,7 @@
   <footer class="panel settings" id="cfg">
     <div class="ph"><h3>⚙ Configurações e dados</h3><span>valem para todas as abas</span></div>
     <div class="cfgrow">
+      <div class="cfgitem"><div class="themebtn" id="themeSel"><button data-v="auto">🌓 Automático</button><button data-v="light">☀ Claro</button><button data-v="dark">🌙 Escuro</button></div><small>Automático segue o modo claro/escuro do aparelho.</small></div>
       <div class="cfgitem"><button class="btn" id="sync">☁ Sincronizar</button><small>Liga o notebook ao celular pelo GitHub e publica seu progresso.</small></div>
       <div class="cfgitem"><button class="btn" id="csv">⬇ CSV da revisão</button><small>Planilha com os itens e o que você já marcou.</small></div>
       <div class="cfgitem"><button class="btn" id="bkp">💾 Backup</button><small>Baixa uma cópia de todo o progresso (.json).</small></div>

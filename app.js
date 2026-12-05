@@ -239,7 +239,16 @@ function renderAll(){
   $("tabCount").textContent=ITEMS.filter(i=>!st(i.id).ok).length||"";
 }
 syncSel();
+// ---------- tema claro / escuro ----------
+const TEMA_KEY="tema_v1",mqLight=matchMedia("(prefers-color-scheme: light)");
+const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+window.cv=cv;
+function applyTheme(){const t=localStorage.getItem(TEMA_KEY)||"auto",d=t==="auto"?(mqLight.matches?"light":"dark"):t;
+  document.documentElement.dataset.theme=d;const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d==="light"?"#f3f5f9":"#0a0f1c";
+  document.querySelectorAll("#themeSel button").forEach(b=>b.classList.toggle("on",b.dataset.v===t));renderAll()}
+document.querySelectorAll("#themeSel button").forEach(b=>b.onclick=()=>{localStorage.setItem(TEMA_KEY,b.dataset.v);applyTheme()});
+(mqLight.addEventListener?mqLight.addEventListener("change",applyTheme):mqLight.addListener(applyTheme));
 // várias abas abertas: quando outra aba salva, esta recarrega o estado em vez de sobrescrever
 window.addEventListener("storage",e=>{if(e.key!==KEY||!e.newValue)return;try{const n=JSON.parse(e.newValue);
   S={items:{},days:{},sims:[],simEdit:{},metas:S.metas,livros:{},...n};ITEMS.forEach(i=>st(i.id));renderAll()}catch(_){}});
-window.addEventListener("load",renderAll);
+window.addEventListener("load",applyTheme);

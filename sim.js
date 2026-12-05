@@ -1,5 +1,7 @@
 // ===== Simulados e Análise =====
 const charts={};
+const chartColors=()=>{const v=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  return {card:v("--card"),muted:v("--muted"),soft:v("--soft"),ink:v("--ink"),line:v("--line2"),grid:v("--grid"),blue:v("--blue"),dim:v("--dim")}};
 const dBR=d=>d?d.split("-").reverse().join("/"):"—";
 function repSims(){
   return Object.entries(EXAMS).map(([k,e])=>{
@@ -38,18 +40,18 @@ function renderSim(){
     $("sub-"+k).textContent=sims.length?`${sims.length} simulados, por edição do ENEM`:"Nenhum simulado registrado ainda";
     if(charts[k])charts[k].destroy();
     if(!window.Chart||!sims.length)return;
-    const m=meta(k);
-    const ds=[{label:"TRI",data:sims.map(x=>+x.tri),borderColor:a.c,backgroundColor:a.c,borderWidth:2,pointRadius:4,pointHoverRadius:6,pointBorderColor:"#131c2f",pointBorderWidth:2,tension:.25}];
-    if(m!=null)ds.push({label:"Meta",data:sims.map(()=>m),borderColor:"#8a98b3",borderDash:[6,5],borderWidth:1.5,pointRadius:0,pointHoverRadius:0,fill:false});
+    const m=meta(k),C=chartColors();
+    const ds=[{label:"TRI",data:sims.map(x=>+x.tri),borderColor:a.c,backgroundColor:a.c,borderWidth:2,pointRadius:4,pointHoverRadius:6,pointBorderColor:C.card,pointBorderWidth:2,tension:.25}];
+    if(m!=null)ds.push({label:"Meta",data:sims.map(()=>m),borderColor:C.muted,borderDash:[6,5],borderWidth:1.5,pointRadius:0,pointHoverRadius:0,fill:false});
     const vals=sims.map(x=>+x.tri).concat(m!=null?[m]:[]);
     charts[k]=new Chart($("ch-"+k),{type:"line",data:{labels,datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:{duration:300},
       interaction:{mode:"index",intersect:false},
-      plugins:{legend:{display:m!=null,position:"bottom",labels:{color:"#c5d0e3",boxWidth:14,boxHeight:2,font:{size:11}}},
-        tooltip:{backgroundColor:"#0f1626",borderColor:"#2c3c60",borderWidth:1,titleColor:"#e8eef8",bodyColor:"#c5d0e3",padding:10,
+      plugins:{legend:{display:m!=null,position:"bottom",labels:{color:C.soft,boxWidth:14,boxHeight:2,font:{size:11}}},
+        tooltip:{backgroundColor:C.card,borderColor:C.line,borderWidth:1,titleColor:C.ink,bodyColor:C.soft,padding:10,
           callbacks:{title:t=>sims[t[0].dataIndex].nm+(sims[t[0].dataIndex].data?" · "+dBR(sims[t[0].dataIndex].data):""),
             label:c=>c.dataset.label==="Meta"?`Meta: ${fmt(c.raw)}`:`TRI: ${fmt(c.raw)} · acertos ${sims[c.dataIndex].acertos??"—"}/${sims[c.dataIndex].total}${sims[c.dataIndex].parcial?"*":""}`}}},
-      scales:{x:{grid:{display:false},ticks:{color:"#8a98b3",font:{size:11}},border:{color:"#2c3c60"}},
-        y:{suggestedMin:Math.floor((Math.min(...vals)-30)/50)*50,suggestedMax:Math.ceil((Math.max(...vals)+30)/50)*50,grid:{color:"rgba(138,152,179,.12)"},ticks:{color:"#8a98b3",font:{size:11},maxTicksLimit:5},border:{display:false}}}}});
+      scales:{x:{grid:{display:false},ticks:{color:C.muted,font:{size:11}},border:{color:C.line}},
+        y:{suggestedMin:Math.floor((Math.min(...vals)-30)/50)*50,suggestedMax:Math.ceil((Math.max(...vals)+30)/50)*50,grid:{color:C.grid},ticks:{color:C.muted,font:{size:11},maxTicksLimit:5},border:{display:false}}}}});
   });
   // tabela
   const rows=allSims().sort((a,b)=>Object.keys(AREAS).indexOf(a.area)-Object.keys(AREAS).indexOf(b.area)||simOrder(a,b));
@@ -111,13 +113,13 @@ function renderAnalise(){
     <div class="calnote">Contagem dos ${tot} itens com gabarito e confiança registrados. <b>Ilusão</b> pede revisão de teoria antes de questões. <b>Frágil</b> e <b>Sorte</b> pedem só a bateria de 15 questões para confirmar. <b>Lacuna</b> e <b>Não sabia</b> pedem o ciclo completo T → Q → A.</div>`;
   // disciplinas
   const dl=[...new Set(ITEMS.map(i=>i.disc))].map(d=>[d,ITEMS.filter(i=>i.disc===d&&st(i.id).ok).length,ITEMS.filter(i=>i.disc===d&&!st(i.id).ok).length]).sort((a,b)=>(b[1]+b[2])-(a[1]+a[2]));
-  if(charts.disc)charts.disc.destroy();
+  if(charts.disc)charts.disc.destroy();const C=chartColors();
   if(window.Chart)charts.disc=new Chart($("discChart"),{type:"bar",data:{labels:dl.map(x=>x[0]),datasets:[
-      {label:"Pendentes",data:dl.map(x=>x[2]),backgroundColor:"#3b82f6",borderRadius:4,borderSkipped:false,barThickness:12},
-      {label:"Concluídos",data:dl.map(x=>x[1]),backgroundColor:"#5f6d89",borderRadius:4,borderSkipped:false,barThickness:12}]},
+      {label:"Pendentes",data:dl.map(x=>x[2]),backgroundColor:C.blue,borderRadius:4,borderSkipped:false,barThickness:12},
+      {label:"Concluídos",data:dl.map(x=>x[1]),backgroundColor:C.dim,borderRadius:4,borderSkipped:false,barThickness:12}]},
     options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,animation:{duration:300},
-      plugins:{legend:{position:"bottom",labels:{color:"#c5d0e3",boxWidth:12,font:{size:11}}},tooltip:{backgroundColor:"#0f1626",borderColor:"#2c3c60",borderWidth:1,titleColor:"#e8eef8",bodyColor:"#c5d0e3"}},
-      scales:{x:{stacked:true,grid:{color:"rgba(138,152,179,.12)"},ticks:{color:"#8a98b3",precision:0},border:{display:false}},y:{stacked:true,grid:{display:false},ticks:{color:"#c5d0e3",font:{size:11.5}},border:{color:"#2c3c60"}}}}});
+      plugins:{legend:{position:"bottom",labels:{color:C.soft,boxWidth:12,font:{size:11}}},tooltip:{backgroundColor:C.card,borderColor:C.line,borderWidth:1,titleColor:C.ink,bodyColor:C.soft}},
+      scales:{x:{stacked:true,grid:{color:C.grid},ticks:{color:C.muted,precision:0},border:{display:false}},y:{stacked:true,grid:{display:false},ticks:{color:C.soft,font:{size:11.5}},border:{color:C.line}}}}});
   // raio-x por área
   $("areaTable").innerHTML=`<thead><tr><th>Área</th><th class="num">Simulados</th><th class="num">TRI média</th><th class="num">Melhor</th><th class="num">Meta</th><th class="num">Distância</th><th class="num">Itens</th><th class="num">Pendentes</th><th class="num">Ilusões</th><th class="num">Frágeis + sorte</th><th class="num">Fáceis pend.</th></tr></thead><tbody>`+
     Object.entries(AREAS).map(([k,a])=>{const s=AS[k],it=all.filter(x=>x.i.area===k),g=s.avg!=null&&s.meta!=null?s.avg-s.meta:null;
