@@ -507,6 +507,7 @@ img,canvas,table{max-width:100%}
 .themebtn button:last-child{border-right:0}
 .themebtn button.on{background:var(--blue);color:#fff}
 @media (max-width:760px){.themebtn{width:100%}.themebtn button{flex:1;min-height:48px;font-size:15px}}
+.kpitoggle{margin-bottom:12px}
 
 /* =====================================================================
    IDENTIDADE VISUAL v3 · "Caderno de plantão"

@@ -19,16 +19,27 @@ function areaStats(a){
   const s=allSims().filter(x=>x.area===a&&x.tri!=null&&x.tri!=="");
   const tris=s.map(x=>+x.tri);const avg=tris.length?tris.reduce((p,c)=>p+c,0)/tris.length:null;
   const dated=s.filter(x=>x.data).sort((x,y)=>x.data.localeCompare(y.data));
-  return {n:s.length,avg,best:tris.length?Math.max(...tris):null,worst:tris.length?Math.min(...tris):null,last:dated.length?dated[dated.length-1]:null,meta:meta(a)};
+  const last=dated.length?dated[dated.length-1]:(s.length?[...s].sort(simOrder)[s.length-1]:null);
+  const bestSim=s.length?s.reduce((p,c)=>+c.tri>+p.tri?c:p):null;
+  return {n:s.length,avg,best:tris.length?Math.max(...tris):null,worst:tris.length?Math.min(...tris):null,last,bestSim,meta:meta(a)};
 }
 
 // ---------- SIMULADOS ----------
+const KPI_KEY="sim_kpi_modo";
 function renderSim(){
-  // KPIs
+  // KPIs: última nota ou maior nota (botão alterna)
+  const modo=localStorage.getItem(KPI_KEY)||"ultima";
+  let tg=$("kpiToggle");
+  if(!tg){tg=document.createElement("div");tg.id="kpiToggle";tg.className="themebtn kpitoggle";$("simKpis").before(tg)}
+  tg.innerHTML=`<button data-v="ultima" class="${modo==="ultima"?"on":""}">🕒 Última nota</button><button data-v="maior" class="${modo==="maior"?"on":""}">🏆 Maior nota</button>`;
+  tg.querySelectorAll("button").forEach(b=>b.onclick=()=>{localStorage.setItem(KPI_KEY,b.dataset.v);renderSim()});
   $("simKpis").innerHTML=Object.entries(AREAS).map(([k,a])=>{const s=areaStats(k);
-    const gap=s.avg!=null&&s.meta!=null?s.avg-s.meta:null;
-    return `<div class="kpi" style="--c:${a.c}"><div class="l"><i></i>${a.nm} · média TRI</div><div class="n">${fmt(s.avg)}</div>
-      <div class="s">${s.n} simulado${s.n===1?"":"s"} · melhor ${fmt(s.best)}${gap!=null?` · <span class="${gap>=0?'up':'down'}">${gap>=0?'+':''}${fmt(gap)} da meta</span>`:" · defina uma meta"}</div></div>`}).join("");
+    const sim=modo==="maior"?s.bestSim:s.last,val=sim?+sim.tri:null;
+    const gap=val!=null&&s.meta!=null?val-s.meta:null;
+    const quando=sim?(sim.data?dBR(sim.data):"ENEM "+sim.ano):"";
+    const outro=modo==="maior"?(s.last?`última ${fmt(+s.last.tri)}`:""):(s.best!=null?`maior ${fmt(s.best)}`:"");
+    return `<div class="kpi" style="--c:${a.c}"><div class="l"><i></i>${a.nm} · ${modo==="maior"?"maior":"última"} TRI</div><div class="n">${fmt(val)}</div>
+      <div class="s">${sim?`${sim.nm} · ${quando}`:"Nenhum simulado"}${outro?` · ${outro}`:""}${gap!=null?` · <span class="${gap>=0?'up':'down'}">${gap>=0?'+':''}${fmt(gap)} da meta</span>`:(sim?" · defina uma meta":"")}</div></div>`}).join("");
   // metas
   $("metas").innerHTML=Object.entries(AREAS).map(([k,a])=>`<label>${a.nm}<input type="number" step="1" min="0" max="1000" data-meta="${k}" value="${S.metas[k]??""}" placeholder="sem meta" style="--c:${a.c}"></label>`).join("");
   $("metas").querySelectorAll("input").forEach(i=>i.onchange=()=>{S.metas[i.dataset.meta]=i.value;save();renderSim()});
